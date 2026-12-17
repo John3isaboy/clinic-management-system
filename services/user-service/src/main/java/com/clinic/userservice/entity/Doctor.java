@@ -2,6 +2,7 @@ package com.clinic.userservice.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import java.util.List;
 
 @Data
 @Entity
@@ -17,4 +18,7 @@ public class Doctor {
     private String department;
 
     private String specialty;
+    @OneToMany(mappedBy = "doctor")
+    private List<Schedule> schedules;
+    
 }
